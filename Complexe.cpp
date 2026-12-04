@@ -3,6 +3,8 @@
 #include <cmath>
 using namespace std;
 
+Complexe Complexe::i(0,1);
+
 Complexe& Complexe::operator+=(const Complexe& z){
     re += z.re;
     im += z.im;
@@ -32,3 +34,4 @@ Complexe& Complexe::expC(){
     im = exp(im);
     return *this;
 }
+

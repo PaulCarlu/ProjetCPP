@@ -6,6 +6,8 @@ class Complexe{
 
 private:
 double re,im;
+static Complexe i;
+
 
 public :
 
