@@ -11,12 +11,13 @@ FTvector::FTvector(int N):N(N),vector(N){}
 
 FTvector FTvector::DFT(){
     int N = size();
-    FTvector U(N);
+    FTvector U(N); 
+    U.init(Complexe(0,0));
 
     for(int k=0; k<N; k++){
         for(int j = 0; j<N; j++){
             Complexe c(0,-2*pi*j*k/N);
-            U[k]+=(*this)[j]*c.expC();
+            U[k] += (*this)[j]*(c.expC());
         }
     }
     return U;

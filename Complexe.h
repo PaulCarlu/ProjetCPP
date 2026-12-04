@@ -21,8 +21,8 @@ void conjugate() {im = -im;}
 double norm() {return std::sqrt(re*re + im*im);}
 Complexe operator+(const Complexe& z) const {return Complexe(re+z.re,im+z.im);}
 Complexe operator-(const Complexe& z) const {return Complexe(re-z.re,im-z.im);}
-Complexe operator*(const Complexe& z) const {return Complexe(re*z.re,im*z.im);}
-Complexe operator/(const Complexe& z) const {return Complexe(re/z.re,im/z.im);}
+Complexe operator*(const Complexe& z) const {return Complexe(re*z.re - im*z.im,re*z.im + im*z.re);}
+Complexe operator/(const Complexe& z) const {return Complexe((re*z.re + im*z.im)/(z.re*z.re+z.im*z.im),(im*z.re - re*z.im)/(z.re*z.re+z.im*z.im));}
 Complexe& operator+=(const Complexe& z);
 Complexe& operator-=(const Complexe& z);
 Complexe& operator*=(const Complexe& z);

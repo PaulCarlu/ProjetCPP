@@ -6,32 +6,30 @@ using namespace std;
 Complexe Complexe::i(0,1);
 
 Complexe& Complexe::operator+=(const Complexe& z){
-    re += z.re;
-    im += z.im;
+    *this = *this + z;
     return *this;
 }
 Complexe& Complexe::operator-=(const Complexe& z){
-    re -= z.re;
-    im -= z.im;
+    *this = *this - z;
     return *this;
 }
 Complexe& Complexe::operator*=(const Complexe& z){
-    re *= z.re;
-    im *= z.im;
+    *this = *this * z;
     return *this;
 }
 Complexe& Complexe::operator/=(const Complexe& z){
-    re /= z.re;
-    im /= z.im;
+    *this = *this / z;
     return *this;
 }
 void Complexe::affiche() const{
-    cout << re << "+"<< im << "i" << endl; 
+    if (im >= 0) cout << re << " + i" << im << endl;
+    else cout << re << " - i" << -im << endl;
 }
 
 Complexe& Complexe::expC(){
-    re = exp(re);
-    im = exp(im);
+    double a = exp(re);
+    re = a*cos(im);
+    im = a*sin(im);
     return *this;
 }
 

@@ -3,6 +3,7 @@
 #include <vector>
 
 int main(){
+    // TEST : Complexe
     Complexe z(1,1);
     z.affiche();
     z+=z;
@@ -10,6 +11,7 @@ int main(){
     z.expC();
     z.affiche();
 
+    // TEST : DFT
     FTvector U(4);
     U.modif(0,2);
     U.modif(1,4);
@@ -19,5 +21,4 @@ int main(){
     U.affiche("U");
     FTvector V=U.DFT();
     V.affiche("V");
-    
 }
