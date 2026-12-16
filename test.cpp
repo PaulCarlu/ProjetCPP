@@ -20,5 +20,7 @@ int main(){
 
     U.affiche("U");
     FTvector V=U.DFT();
-    V.affiche("V");
+    V.affiche("V = DFT(U)");
+    FTvector W = V.IFT();
+    W.affiche("W = IFT(DFT(U))");
 }
