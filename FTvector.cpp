@@ -5,7 +5,7 @@
 
 using namespace std;
 
-double FTvector::pi = 2*asin(1.0);
+const double FTvector::pi = 2*asin(1.0);
 
 FTvector::FTvector(int N):N(N),vector(N){}
 
@@ -47,6 +47,23 @@ FTvector FTvector::FFT() {
         U = (*this).DFT();
         return U;
     }
+
+    // Si N est une puissance de 2, appel récursif de la FFT
+    int M = N/2;
+    FTvector Upair(M), Uimpair(M);
+    for (int j=0; j<M; j++) {
+        Upair[j] = (*this)[j] + (*this)[M+j];
+        Complexe c(0,-pi*j/M);
+        Uimpair[j] = ((*this)[j] - (*this)[M+j])*c.expC();
+    }
+    Upair = Upair.FFT();
+    Uimpair = Uimpair.FFT();
+
+    for (int j=0; j<M; j++) {
+        U[2*j] = Upair[j];
+        U[2*j+1] = Uimpair[j];
+    }
+
     return U; 
 }
 

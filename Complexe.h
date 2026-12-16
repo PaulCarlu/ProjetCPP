@@ -17,7 +17,7 @@ Complexe(double a=0, double b=0):re(a),im(b){}
 //fonctions membre
 double real() const {return re;}
 double imag() const {return im;}
-void conjugate() {im = -im;}
+Complexe& conjugate() {im = -im; return *this;}
 double norm() {return std::sqrt(re*re + im*im);}
 Complexe operator+(const Complexe& z) const {return Complexe(re+z.re,im+z.im);}
 Complexe operator-(const Complexe& z) const {return Complexe(re-z.re,im-z.im);}
