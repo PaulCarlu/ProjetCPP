@@ -34,7 +34,7 @@ Polynome Polynome::operator*(const Polynome& Q) {
 }
 
 Polynome prod2PolyFFT(const Polynome& P, const Polynome& Q){
-    int N=1;
+    size_t N=1;
     while (N < P.size() + Q.size() + 1){
         N = N*2;
     }
