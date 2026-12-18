@@ -14,3 +14,28 @@ Polynome Polynome::prodNaif(const Polynome& P) {
 
     return Polynome(coefProd);
 }
+
+Polynome prod2PolyFFT(const Polynome& P, const Polynome& Q){
+    sizet_ N=1;
+    while (N < P.size() + Q.size() + 1){
+        N = N*2;
+    }
+
+
+    FTVector p(P), q(Q);
+    p.resize(N, Complexe(0,0));
+    q.resize(N, Complexe(0,0));
+    FTVector y(N);
+
+    FTVector ptilde = p.FFT();
+    FTVector qtilde = q.FFT();
+
+    for(int i=0; i<N; i++){
+        y[i] = ptilde[i]*qtilde[i];
+    }
+
+    FTVector ytilde = y.IFT();
+    Polynome Prod(ytilde);
+
+    return Prod;
+}
