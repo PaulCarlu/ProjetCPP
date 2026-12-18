@@ -21,11 +21,11 @@ Polynome Polynome::operator*(const Polynome& Q) {
     int n = 1;
     while (n < taille) n *= 2;
 
-    FTVector Ptilde(coefPoly, n), PQilde(Q.coefPoly, n), prod(n);
+    FTVector Ptilde(coefPoly, n), Qtilde(Q.coefPoly, n), prod(n);
     Ptilde = Ptilde.FFT();
-    PQilde = PQilde.FFT();
+    Qtilde = Qtilde.FFT();
     for (int i = 0; i < n; i++)
-        prod[i] = Ptilde[i] * PQilde[i];
+        prod[i] = Ptilde[i] * Qtilde[i];
 
     prod = prod.IFT();
     prod.resize(taille);
@@ -34,7 +34,7 @@ Polynome Polynome::operator*(const Polynome& Q) {
 }
 
 Polynome prod2PolyFFT(const Polynome& P, const Polynome& Q){
-    sizet_ N=1;
+    int N=1;
     while (N < P.size() + Q.size() + 1){
         N = N*2;
     }
