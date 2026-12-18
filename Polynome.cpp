@@ -4,27 +4,26 @@
 using namespace std;
 
 Polynome Polynome::prodNaif(const Polynome& P) {
-    size_t taille = this->size() + P.size();
+    int taille = this->size() + P.size() - 1;
     FTVector coefProd(taille);
+    coefProd.init(Complexe(0,0));
 
-    for (int i=0; i<taille; i++) {
-        Complexe ci = Complexe(0,0);
-        for (int k=0; k<i; k++) {
-            ci += (*this)[k] * P[i-k];
+    for (int i=0; i < this->size(); i++) {
+        for (int j=0; j < P.size(); j++) {
+            coefProd[i+j] += (*this)[i] * P[j];
         }
-        coefProd[i] = ci;
     }
 
     return Polynome(coefProd);
 }
 
-Polynome Polynome::operator*(const Polynome& Q) {
+Polynome Polynome::operator*(const Polynome& Q) const {
     // Recherche de la plus petite puissance de 2 n tq n >= deg this + deg Q + 1
     size_t taille = (this->size() + Q.size()) - 1;   // deg P + deg Q + 1
     size_t n = 1;
     while (n < taille) n *= 2;
 
-    FTVector Ptilde(coefPoly), Qtilde(Q.coefPoly), prod(n);
+    FTVector Ptilde(*this), Qtilde(Q), prod(n);
     Ptilde.resize(n, Complexe(0,0));
     Ptilde = Ptilde.FFT();
     Qtilde.resize(n, Complexe(0,0));
@@ -39,6 +38,9 @@ Polynome Polynome::operator*(const Polynome& Q) {
     return Polynome(prod);
 }
 
+Polynome prod2PolyFFT(const Polynome& P, const Polynome& Q) { return P*Q; }
+
+/*
 Polynome prod2PolyFFT(const Polynome& P, const Polynome& Q){
     size_t N=1;
     while (N < P.size() + Q.size() - 1){
@@ -62,3 +64,4 @@ Polynome prod2PolyFFT(const Polynome& P, const Polynome& Q){
 
     return Prod;
 }
+*/

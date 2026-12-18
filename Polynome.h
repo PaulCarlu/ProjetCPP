@@ -4,16 +4,15 @@
 #include "FTVector.h"
 
 class Polynome : public FTVector {
-private :
-    FTVector coefPoly;
 public :
-    Polynome(FTVector& V):coefPoly(V) {}
-
-    Polynome operator*(const Polynome&);
-
+    Polynome(FTVector& V): FTVector(V) {}
+    // Produit de polynome utilisant la FFT
+    Polynome operator*(const Polynome&) const;
+    // Produit de polynome de façon "naïve"
     Polynome prodNaif(const Polynome&);
 };
 
+// Produit de polynome utilisant la FFT (fonction externe)
 extern Polynome prod2PolyFFT(const Polynome&, const Polynome&);
 
 #endif // POLYNOME_H
