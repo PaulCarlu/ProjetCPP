@@ -12,6 +12,7 @@ public :
     Polynome operator*(const Polynome&);
 
     Polynome prodNaif(const Polynome&);
+    void affiche(const char* message) const { coefPoly.affiche(message); }
 };
 
 extern Polynome prod2PolyFFT(const Polynome&, const Polynome&);

@@ -25,12 +25,12 @@ int main()
 {
    //--> construire deux vecteurs V1 et V2 de longueur 16
    //    selon vos outils de la classe FTVector.
-   FTVector V1(...), V2(...);
+   FTVector V1(16), V2(16);
    testProdPol(V1,V2);
    //
    //--> construire deux vecteurs V3 et V4 de longueur 11
    //    selon vos outils de la classe FTVector.
-   FTVector V3(...), V4(...);
+   FTVector V3(11), V4(11);
    testProdPol(V3,V4);
    //
 }
