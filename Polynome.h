@@ -7,7 +7,7 @@ class Polynome : public FTVector {
 private :
     FTVector coefPoly;
 public :
-    Polynome(FTVector& V);
+    Polynome(FTVector& V):coefPoly(V) {}
 
     Polynome operator*(const Polynome&);
 
