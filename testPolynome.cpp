@@ -23,14 +23,18 @@ void testProdPol(FTVector V1, FTVector V2)
 
 int main()
 {
-   //--> construire deux vecteurs V1 et V2 de longueur 16
-   //    selon vos outils de la classe FTVector.
-   FTVector V1(...), V2(...);
-   testProdPol(V1,V2);
-   //
-   //--> construire deux vecteurs V3 et V4 de longueur 11
-   //    selon vos outils de la classe FTVector.
-   FTVector V3(...), V4(...);
-   testProdPol(V3,V4);
-   //
+   FTVector U(4);
+   U.modif(0,1);
+   U.modif(1,1);
+   U.modif(2,1);
+   U.modif(3,1);
+
+   FTVector V(4);
+   V.modif(0,2);
+   V.modif(1,2);
+   V.modif(2,2);
+   V.modif(3,2);
+
+   Polynome P2P1p(prod2PolyFFT(U,V));
+   P2P1p.affiche("U*V");
 }
