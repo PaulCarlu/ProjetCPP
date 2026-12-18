@@ -10,8 +10,8 @@ void testProdPol(FTVector V1, FTVector V2)
    Polynome P1(V1), P2(V2);
    Polynome P1P2n(P1.prodNaif(P2));
    Polynome P2P1n(P2.prodNaif(P1));
-   Polynome P1P2(P1*P2);
-   Polynome P2P1(P2*P1);
+   //Polynome P1P2(P1*P2);
+   //Polynome P2P1(P2*P1);
    Polynome P1P2p(prod2PolyFFT(P1,P2));
    Polynome P2P1p(prod2PolyFFT(P2,P1));
    //
