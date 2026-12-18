@@ -7,7 +7,14 @@ using namespace std;
 
 const double FTVector::pi = 2*asin(1.0);
 
-FTVector::FTVector(int N):N(N),vector(N){}
+FTVector::FTVector(int N): std::vector<Complexe>(N), N(N) {}
+
+FTVector::FTVector(const FTVector& V, int k)
+: std::vector<Complexe>(V), N(k)
+{
+    this->resize(k);
+    if (k > V.N) init(V.N, k);
+}
 
 FTVector FTVector::DFT(){
     N = size();
@@ -39,7 +46,6 @@ FTVector FTVector::IFT() {
 }
 
 FTVector FTVector::FFT() {
-    // FONCTION PAS FINI
     FTVector U(N);
 
     // Si N n'est pas une puissance de 2, utiliser la DFT classique
@@ -87,4 +93,11 @@ void FTVector::modif(int k, const Complexe& z){
         exit(1);
     }
     (*this)[k]=z;
+}
+
+void FTVector::init(int a, int b) {
+    Complexe zero(0,0);
+    for (int i=a; i<b; i++) {
+        (*this)[i] = zero;
+    }
 }

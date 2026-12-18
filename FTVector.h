@@ -12,8 +12,11 @@ private :
 
     // Test si l'entier en argument est une puissance de 2
     bool is_power_of_2(int n) { return n > 1 && !(n & (n-1)); }
+    // Initialise de a à b à Complexe(0,0)
+    void init(int a, int b);
 public :
     FTVector(int N=0);
+    FTVector(const FTVector&, int);
 
     FTVector DFT(); // Transformée de Fourier directe
     FTVector IFT(); // Transformée de Fourier inverse
