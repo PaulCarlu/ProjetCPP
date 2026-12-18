@@ -74,4 +74,7 @@ int main(){
     //ftilde.affiche("ftilde");
     //poly.affiche("Poly");
     }
+
+
+
 }
