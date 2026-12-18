@@ -15,6 +15,24 @@ Polynome Polynome::prodNaif(const Polynome& P) {
     return Polynome(coefProd);
 }
 
+Polynome Polynome::operator*(const Polynome& Q) {
+    // Recherche de la plus petite puissance de 2 n tq n >= deg this + deg Q + 1
+    int taille = (this->size() + Q.size()) - 1;   // deg P + deg Q + 1
+    int n = 1;
+    while (n < taille) n *= 2;
+
+    FTVector Ptilde(coefPoly, n), PQilde(Q.coefPoly, n), prod(n);
+    Ptilde = Ptilde.FFT();
+    PQilde = PQilde.FFT();
+    for (int i = 0; i < n; i++)
+        prod[i] = Ptilde[i] * PQilde[i];
+
+    prod = prod.IFT();
+    prod.resize(taille);
+
+    return Polynome(prod);
+}
+
 Polynome prod2PolyFFT(const Polynome& P, const Polynome& Q){
     sizet_ N=1;
     while (N < P.size() + Q.size() + 1){
