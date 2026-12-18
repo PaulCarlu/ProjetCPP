@@ -1,4 +1,7 @@
 #include "Polynome.h"
+#include <iostream>
+
+using namespace std;
 
 Polynome Polynome::prodNaif(const Polynome& P) {
     size_t taille = this->size() + P.size();
@@ -41,8 +44,7 @@ Polynome prod2PolyFFT(const Polynome& P, const Polynome& Q){
     while (N < P.size() + Q.size() - 1){
         N = N*2;
     }
-
-
+    
     FTVector p(P), q(Q);
     p.resize(N, Complexe(0,0));
     q.resize(N, Complexe(0,0));

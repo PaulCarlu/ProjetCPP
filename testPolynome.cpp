@@ -35,6 +35,7 @@ int main()
    V.modif(2,2);
    V.modif(3,2);
 
-   Polynome P2P1p(prod2PolyFFT(U,V));
-   P2P1p.affiche("U*V");
+   Polynome P1(U), P2(V);
+   Polynome P2P1p(prod2PolyFFT(P1,P2));
+   P2P1p.affiche("P1*P2");
 }
