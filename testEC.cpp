@@ -46,7 +46,7 @@ int main(){
     vector<double> y0 = u0(x, Tmax, kappa, sigma);
     
     double t=2;
-    vector<double> yt = u0(x, t, Tmax, kappa, sigma);        
+    vector<double> yt = u0(x, t, kappa, sigma);        
 
 return 0;
 
