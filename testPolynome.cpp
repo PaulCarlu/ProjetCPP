@@ -116,4 +116,26 @@ int main()
    }
    cout << "=== Test 6 : longueur 11, coefficients complexes ===" << endl;
    testProdPol(V5, V6);
+
+   // Test : complexité algorithmique
+   extern int compteurMul;
+   cout << "m\tnaif\tnaif/m^2\tFFT\tattendu" << endl;
+   for (int k = 1; k <= 10; k++) {
+      int m = 1 << k;
+      FTVector v(m);
+      for (int i = 0; i < m; i++) v.modif(i, Complexe(1, 0));
+      Polynome P(v), Q(v);
+
+      compteurMul = 0;
+      Polynome R1 = P.prodNaif(Q);
+      int cNaif = compteurMul;
+
+      compteurMul = 0;
+      Polynome R2 = P * Q;
+      int cFFT = compteurMul;
+
+      int attendu = 3LL * m * (k + 1) + 2LL * m;
+      cout << m << "\t" << cNaif << "\t" << (double)cNaif / ((double)m * m)
+           << "\t\t" << cFFT << "\t" << attendu << endl;
+   }
 }

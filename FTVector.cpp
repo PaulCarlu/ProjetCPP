@@ -5,6 +5,9 @@
 
 using namespace std;
 
+// Pour complexité (multiplication)
+int compteurMul = 0;
+
 const double FTVector::pi = 2*asin(1.0);
 
 FTVector::FTVector(int N): std::vector<Complexe>(N) {}
@@ -18,12 +21,13 @@ FTVector FTVector::DFT(){
         for(int j = 0; j<N; j++){
             Complexe c(0,-2*pi*j*k/N);
             U[k] += (*this)[j]*(c.expC());
+            compteurMul++;
         }
     }
     return U;
 }
 
-FTVector FTVector::IFT() {
+FTVector FTVector::IDFT() {
     int N = size();
     FTVector u(N); 
     u.init(Complexe(0,0));
@@ -42,6 +46,9 @@ FTVector FTVector::FFT() {
     int N = size();
     FTVector U(N);
 
+    // Si N = 1, la FFT est lui-même
+    if (N==1) return *this;
+
     // Si N n'est pas une puissance de 2, utiliser la DFT classique
     if (!is_power_of_2(N)) {
         U = (*this).DFT();
@@ -55,6 +62,7 @@ FTVector FTVector::FFT() {
         Upair[j] = (*this)[j] + (*this)[M+j];
         Complexe c(0,-pi*j/M);
         Uimpair[j] = ((*this)[j] - (*this)[M+j])*c.expC();
+        compteurMul++;
     }
     Upair = Upair.FFT();
     Uimpair = Uimpair.FFT();
@@ -65,6 +73,19 @@ FTVector FTVector::FFT() {
     }
 
     return U; 
+}
+
+FTVector FTVector::IFFT() {
+    FTVector V(*this);
+    size_t N = V.size();
+    for (size_t i = 0; i < N; i++) {
+        V[i] = V[i].conjugate();
+    }
+    V = V.FFT();
+    for (size_t i = 0; i < N; i++) { 
+        V[i] = V[i].conjugate() / (int) N; 
+    }
+    return V;
 }
 
 void FTVector::init(const Complexe& z){

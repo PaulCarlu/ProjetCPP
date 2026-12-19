@@ -15,7 +15,7 @@ int main(){
     z.expC();
     z.affiche();
 
-    // TEST : DFT, IFT, FFT
+    // TEST : DFT, IDFT, FFT
     FTVector U(4);
     U.modif(0,2);
     U.modif(1,4);
@@ -25,7 +25,7 @@ int main(){
     U.affiche("U");
     FTVector V=U.DFT();
     V.affiche("V = DFT(U)");
-    FTVector W = V.IFT();
+    FTVector W = V.IDFT();
     W.affiche("W = IFT(DFT(U))");
     FTVector FU = U.FFT();
     FU.affiche("FU = FFT(U)");
@@ -75,6 +75,22 @@ int main(){
     //poly.affiche("Poly");
     }
 
+    // TEST : complexité algorithmique
+    extern int compteurMul;
 
+    // complexité / (N * log2(N)) doit valoir 0.5
+    cout << "N" << "\t" << "N*N" << "\t\t" << "complexité" << "\t"
+         << "complexité / (N * log2(N))" << endl;
+    for (int k = 1; k <= 15; k++) {
+        int N = 1 << k;
+        FTVector v(N);
+        for (int i = 0; i < N; i++) v.modif(i, Complexe(i, 1));
+
+        compteurMul = 0;
+        FTVector res = v.FFT();
+
+        cout << N << "\t" << N*N << "\t\t" << compteurMul << "\t\t"
+             << compteurMul / (N * log2((double)N)) << endl;
+    }
 
 }

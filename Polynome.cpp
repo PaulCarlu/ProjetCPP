@@ -11,6 +11,7 @@ Polynome Polynome::prodNaif(const Polynome& P) {
     for (int i=0; i < this->size(); i++) {
         for (int j=0; j < P.size(); j++) {
             coefProd[i+j] += (*this)[i] * P[j];
+            compteurMul++;
         }
     }
 
@@ -31,8 +32,9 @@ Polynome Polynome::operator*(const Polynome& Q) const {
 
     for (size_t i = 0; i < n; i++) {
         prod[i] = Ptilde[i] * Qtilde[i];
+        compteurMul++;
     }
-    prod = prod.IFT();
+    prod = prod.IFFT();
     prod.resize(taille);
 
     return Polynome(prod);
