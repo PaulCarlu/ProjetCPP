@@ -4,6 +4,9 @@
 #include <vector>
 #include "Complexe.h"
 
+// Pour complexité (multiplication)
+extern int compteurMul;
+
 class FTVector : public std::vector<Complexe> {
 
 private :
@@ -14,9 +17,10 @@ private :
 public :
     FTVector(int N=0);
 
-    FTVector DFT(); // Transformée de Fourier directe
-    FTVector IFT(); // Transformée de Fourier inverse
+    FTVector DFT(); // Transformée de Fourier discrète
+    FTVector IDFT(); // Transformée de Fourier inverse discrète
     FTVector FFT(); // Transformée de Fourier rapide
+    FTVector IFFT(); // Transformée de Fourier inverse rapide
 
     void init(const Complexe& z);
     void affiche(const char* str) const;
