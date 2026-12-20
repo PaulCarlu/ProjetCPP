@@ -1,6 +1,6 @@
 #include "Complexe.h"
 #include <iostream>
-#include <cmath>
+
 using namespace std;
 
 // Le complexe 0 + i
