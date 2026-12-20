@@ -7,6 +7,7 @@ class Polynome : public FTVector {
 public :
     /* Constructeur */
     Polynome(FTVector& V): FTVector(V) {}
+    Polynome(int N): FTVector(N) {}
 
     /* Produit de polynome */
     Polynome operator*(const Polynome&) const;  // Produit de polynome utilisant la FFT

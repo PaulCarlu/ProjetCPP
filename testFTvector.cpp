@@ -31,7 +31,7 @@ int main() {
     FU.affiche("FU = FFT(U)");
 
     /* TEST 3 : fonction trigonométrique */
-    double pi = 2 * asin(1.0);
+    const double pi = 2 * asin(1.0);
     int N = 512; // Nombre de points d'échantillonnage (puissance de 2 si vous testez aussi avec FFT)
     double h = 2 * pi / N;
 
