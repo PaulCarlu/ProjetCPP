@@ -6,8 +6,8 @@
 
 using namespace std;
 
-int main(){
-    // TEST : Complexe
+int main() {
+    /* TEST 1 : Complexe */
     Complexe z(1,1);
     z.affiche();
     z+=z;
@@ -15,7 +15,7 @@ int main(){
     z.expC();
     z.affiche();
 
-    // TEST : DFT, IDFT, FFT
+    /* TEST 2 : DFT, IDFT, FFT */
     FTVector U(4);
     U.modif(0,2);
     U.modif(1,4);
@@ -30,7 +30,7 @@ int main(){
     FTVector FU = U.FFT();
     FU.affiche("FU = FFT(U)");
 
-    // TEST : fonction trigonométrique
+    /* TEST 3 : fonction trigonométrique */
     double pi = 2 * asin(1.0);
     int N = 512; // Nombre de points d'échantillonnage (puissance de 2 si vous testez aussi avec FFT)
     double h = 2 * pi / N;
@@ -75,9 +75,8 @@ int main(){
     //poly.affiche("Poly");
     }
 
-    // TEST : complexité algorithmique
+    /* TEST 4 : complexité algorithmique */
     extern int compteurMul;
-
     // complexité / (N * log2(N)) doit valoir 0.5
     cout << "N" << "\t" << "N*N" << "\t\t" << "complexité" << "\t"
          << "complexité / (N * log2(N))" << endl;
@@ -93,4 +92,5 @@ int main(){
              << compteurMul / (N * log2((double)N)) << endl;
     }
 
+    return 0;
 }

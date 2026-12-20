@@ -8,10 +8,11 @@ using namespace std;
 // Pour complexité (multiplication)
 int compteurMul = 0;
 
+// Constante PI
 const double FTVector::pi = 2*asin(1.0);
 
-FTVector::FTVector(int N): std::vector<Complexe>(N) {}
-
+/* Transformées de Fourier */
+// FONCTION : transformée de Fourier discrète
 FTVector FTVector::DFT(){
     int N = size();
     FTVector U(N); 
@@ -27,6 +28,7 @@ FTVector FTVector::DFT(){
     return U;
 }
 
+// FONCTION : transformée de Fourier discrète inverse
 FTVector FTVector::IDFT() {
     int N = size();
     FTVector u(N); 
@@ -42,11 +44,12 @@ FTVector FTVector::IDFT() {
     return u;
 }
 
+// FONCTION : transformée de Fourier rapide
 FTVector FTVector::FFT() {
     int N = size();
     FTVector U(N);
 
-    // Si N = 1, la FFT est lui-même
+    // Si N = 1, la DFT/FFT est l'élément lui-même
     if (N==1) return *this;
 
     // Si N n'est pas une puissance de 2, utiliser la DFT classique
@@ -75,6 +78,7 @@ FTVector FTVector::FFT() {
     return U; 
 }
 
+// FONCTION : transformée de Fourier rapide inverse
 FTVector FTVector::IFFT() {
     FTVector V(*this);
     size_t N = V.size();
@@ -83,17 +87,20 @@ FTVector FTVector::IFFT() {
     }
     V = V.FFT();
     for (size_t i = 0; i < N; i++) { 
-        V[i] = V[i].conjugate() / (int) N; 
+        V[i] = V[i].conjugate() / (int)N; 
     }
     return V;
 }
 
+/* Fonctions membres */
+// FONCTION : initialise un vecteur avec le complexe z
 void FTVector::init(const Complexe& z){
     for(vector<Complexe>::iterator U_it = begin(); U_it<end(); U_it++){
         *U_it=z;
     }
 }
 
+// FONCTION : affiche un vecteur de complexe
 void FTVector::affiche(const char* str) const{
     cout << str << endl;
     for(vector<Complexe>::const_iterator U_it = begin(); U_it<end(); U_it++){
@@ -102,6 +109,7 @@ void FTVector::affiche(const char* str) const{
     cout << endl;
 }
 
+// FONCTION : modifie le complexe en indice k du vecteur à la valeur z
 void FTVector::modif(int k, const Complexe& z){
     if (k < 0 || k >= size()) {
         cout << "Indice non valide pour la modification du vecteur" << endl;
