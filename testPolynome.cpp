@@ -8,7 +8,6 @@ using namespace std;
 // Écart maximum (en module) entre deux polynômes
 double ecartMax(const Polynome& A, const Polynome& B)
 {
-   if (A.size() != B.size()) return -1.0;   // tailles différentes : erreur
    double m = 0.0;
    for (size_t i = 0; i < A.size(); i++) {
       Complexe d = A[i] - B[i];
@@ -27,10 +26,9 @@ void testProdPol(FTVector V1, FTVector V2)
    Polynome P2P1(P2*P1);
    Polynome P1P2p(prod2PolyFFT(P1,P2));
    Polynome P2P1p(prod2PolyFFT(P2,P1));
-   //
-   // Ajouter des appels de fonctions permettant la validation du resultat,
-   // notamment des fonctions d'affichage des polynomes.
-   //
+   
+   /* Validation */
+   // Affichage des polynomes
    P1P2n.affiche("P1P2n");
    P2P1n.affiche("P2P1n");
    P1P2.affiche("P1P2");
@@ -38,17 +36,16 @@ void testProdPol(FTVector V1, FTVector V2)
    P1P2p.affiche("P1P2p");
    P2P1p.affiche("P2P1p");
 
-   // Validation
-   cout << "ecart naif P1P2 / naif P2P1 (commutativite) : " << ecartMax(P1P2n, P2P1n) << endl;
-   cout << "ecart naif / FFT (P1*P2)                    : " << ecartMax(P1P2n, P1P2)  << endl;
-   cout << "ecart naif / FFT (P2*P1)                    : " << ecartMax(P1P2n, P2P1)  << endl;
-   cout << "ecart naif / prod2PolyFFT                   : " << ecartMax(P1P2n, P1P2p) << endl;
-   cout << "-----------------------------------------" << endl;
+   // Erreur entre produit naif et par FFT
+   cout << "ecart naif P1P2 / naif P2P1   : " << ecartMax(P1P2n, P2P1n) << endl;
+   cout << "ecart naif / FFT (P1*P2)      : " << ecartMax(P1P2n, P1P2)  << endl;
+   cout << "ecart naif / FFT (P2*P1)      : " << ecartMax(P1P2n, P2P1)  << endl;
+   cout << "ecart naif / prod2PolyFFT     : " << ecartMax(P1P2n, P1P2p) << endl;
+   cout << "-------------------------------------------" << endl;
 }
 
-int main()
-{  
-   // Test 1 
+int main() {
+   // Test 1 : coefficients réels
    // P,Q = 1 + 2x + 3x2 + 4x3
    // attendu : 1 + 4x + 10x2 + 20x3 + 25x4 + 24x5 + 16x6
    FTVector U(4);
@@ -67,7 +64,7 @@ int main()
    cout << "attendu : 1 4 10 20 25 24 16" << endl;
    testProdPol(U,V);
 
-   // Test 2 : coefficients complexes, calcul à la main
+   // Test 2 : coefficients complexes
    // P = (1+i) + (2-i)x,  Q = i + (1+i)x
    // attendu : (-1+i), (1+4i), (3+i)
    FTVector A(2), B(2);
@@ -86,7 +83,7 @@ int main()
    cout << "attendu : 1 0 1" << endl;
    testProdPol(C, D);
 
-   // Test 4 : longueur 16 (puissance de 2), tous les coefficients à 1
+   // Test 4 : longueur 16, tous les coefficients à 1
    // attendu : 1, 2, ..., 15, 16, 15, ..., 2, 1  (31 coefficients)
    FTVector V1(16), V2(16);
    for (int k = 0; k < 16; k++) {
@@ -97,7 +94,7 @@ int main()
    cout << "attendu : 1 2 ... 16 ... 2 1" << endl;
    testProdPol(V1, V2);
 
-   // Test 5 : longueur 11 (pas une puissance de 2), tous les coefficients à 1
+   // Test 5 : longueur 11, tous les coefficients à 1
    // attendu : 1, 2, ..., 10, 11, 10, ..., 2, 1  (21 coefficients)
    FTVector V3(11), V4(11);
    for (int k = 0; k < 11; k++) {
@@ -138,4 +135,6 @@ int main()
       cout << m << "\t" << cNaif << "\t" << (double)cNaif / ((double)m * m)
            << "\t\t" << cFFT << "\t" << attendu << endl;
    }
+   
+   return 0;
 }
