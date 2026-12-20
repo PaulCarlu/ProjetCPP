@@ -1,4 +1,3 @@
-/* completer l'appel des headers et de la directive using, au besoin */
 #include <iostream>
 #include "FTVector.h"
 #include "Polynome.h"
@@ -6,8 +5,7 @@
 using namespace std;
 
 // Écart maximum (en module) entre deux polynômes
-double ecartMax(const Polynome& A, const Polynome& B)
-{
+double ecartMax(const Polynome& A, const Polynome& B) {
    double m = 0.0;
    for (size_t i = 0; i < A.size(); i++) {
       Complexe d = A[i] - B[i];
