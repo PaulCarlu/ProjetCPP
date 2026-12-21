@@ -78,7 +78,7 @@ FTVector EqChaleur1DFFT(vector<double>& x, Polynome& polyT0, double t, double h,
         }
 
     // ut = F^-1 (F(H)F(u0))
-    Tt.IFFT();
+    Tt = Tt.IFFT();
 
     return Tt;
 
@@ -86,25 +86,26 @@ FTVector EqChaleur1DFFT(vector<double>& x, Polynome& polyT0, double t, double h,
 
 
 
-FTVector SolEC_naturelle(vector<double>& x, FTVector& T0_tilde, double t){
+FTVector SolEC_naturelle(vector<double>& x, FTVector& T0_tilde, double L, double kappa, double t){
 
     size_t N = x.size();
     FTVector Tt(N);
-    double alphat = -4*pi*pi*t;
 
     for(int k=0; k<N; k++){
-        Complexe polyHt = Complexe(alphat*k*k,0);
+        int kk = (k <= N/2) ? k : k - N;      // fréquence signée
+        double w = 2*pi*kk/L;
+        Complexe polyHt = Complexe(-kappa*w*w*t,0);
         Tt[k] = T0_tilde[k]*polyHt.expC();
     }
-    Tt.IFFT(); // Tt = F^-1(T0_tilde x exp(...))
+    Tt = Tt.IFFT(); // Tt = F^-1(T0_tilde x exp(...))
     return Tt;
 }
 
 int main(){
     // Paramètres pysiques
     double Tmax = 800.; // [°C]
-    double kappa = 1e-6; // diffusivité thérmique de la roche [m^2/s]
-    double L = 400; // Longueure de la roche considérée [m]
+    double kappa = 1e-5; // diffusivité thérmique de la roche [m^2/s]
+    double L = 1600; // Longueure de la roche considérée [m]
     double sigma = 50; // Rayon de la gaussienne à l'état initiale [m]
 
     int N = 256;        // Nombre discrétisation, PUISSANCE DE 2
@@ -142,7 +143,7 @@ int main(){
 
     // Calcul de la transformé de fourier de T0
     FTVector T0_tilde(T0);
-    T0_tilde.FFT();
+    T0_tilde = T0_tilde.FFT();
 
 
     // Matrice des températures en fonction du temps
@@ -155,6 +156,11 @@ int main(){
     FTVector Tt(N); // température au temps t par l'autre méthode
     FTVector Tt_ex(N); // température au temps t par la formule analytique
 
+    ofstream fichier("results.txt");
+        if(!fichier.is_open()) {
+            cout << "Erreur : ouverture de fichier" << endl;
+            return 0;
+        }
 
     // Résolution de l'EC au cours du temps par les deux méthodes
     for (int n=0; n<nbtemps; n++) {
@@ -173,13 +179,13 @@ int main(){
             Tt_ex[j] = Complexe(uex(x[j], t, Tmax, kappa, sigma));
         }
         for (int j=0; j < N/2; j++) {
-            Tt_ex[N/2 + j] = Complexe(uex(x[j], t, Tmax, kappa, sigma));
+            Tt_ex[N/2 + j] = Complexe(uex(x[N/2 + j], t, Tmax, kappa, sigma));
         }
     
 
 
         // Résolution par u(t,x) = IFFT(u0_tilde x exp(-4pi^2k^2t)) beaucoup plus rapide
-        Tt_naturelle = SolEC_naturelle(x,T0_tilde, t);
+        Tt_naturelle = SolEC_naturelle(x,T0_tilde,L,kappa, t);
 
         // Résolution par produit de polynôme
         Tt = EqChaleur1DFFT(x, polyT0, t, h, M);
@@ -196,8 +202,13 @@ int main(){
         Tmat[n] = Tt;
         Tmat_ex[n] = Tt_ex;
 
-
-}
+        fichier << temps[n] << endl;
+        for (int k=0; k<N; k++) {
+            fichier << x[k] << " " << Tt_naturelle[k].real() << " " << Tt[k].real() << " "  << Tt_ex[k].real() << endl;
+        }
+        fichier << "============================================================" << endl;
+    }
+    fichier.close();
 
     return 0;
 }
