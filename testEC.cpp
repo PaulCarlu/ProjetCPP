@@ -18,7 +18,7 @@ double u0(double x, double Tmax, double kappa, double sigma){
 }
 
 // Fonction analytique
-Complexe uex(double x, double t, double Tmax, double kappa, double sigma){
+double uex(double x, double t, double Tmax, double kappa, double sigma){
     //Complexe c = Complexe(-1.0)*x*x/(2*sigma*sigma + 4*t*kappa);
     //Complexe res = c.expC()*Tmax/sqrt(1 + 2*t*kappa/(sigma*sigma));
     return exp(-x*x/(2*sigma*sigma + 4*t*kappa))*Tmax/sqrt(1 + 2*t*kappa/(sigma*sigma));
@@ -183,6 +183,14 @@ int main(){
 
         // Résolution par produit de polynôme
         Tt = EqChaleur1DFFT(x, polyT0, t, h, M);
+
+        Complexe err;
+        for(int i=0; i<N; i++){
+            err += (Tt_naturelle[i] - Tt_ex[i]) * (Tt_naturelle[i] - Tt_ex[i]).conjugate();
+        }
+
+        double erreur_rel = sqrt(err.real() / err.real());
+        cout << "err_rel = " << erreur_rel << endl;
 
         Tmat_naturelle[n] = Tt_naturelle;
         Tmat[n] = Tt;
