@@ -90,15 +90,15 @@ FTVector EqChaleur1DFFT(vector<double>& x, Polynome& polyT0, double t, double L)
 FTVector SolEC_naturelle(vector<double>& x, FTVector& T0_tilde, double t){
 
     size_t N = x.size();
-    FTVector Tt(N);
+    FTVector Tt_tilde(N);
     double alphat = -4*pi*pi*t;
 
     for(int k=0; k<N; k++){
         Complexe polyHt = Complexe(alphat*k*k,0);
-        Tt[k] = T0_tilde[k]*polyHt.expC();
+        Tt_tilde[k] = T0_tilde[k]*polyHt.expC();
     }
-    Tt.IFFT(); // Tt = F^-1(T0_tilde x exp(...))
-    return Tt;
+    
+    return Tt_tilde.IFFT(); // Tt = F^-1(T0_tilde x exp(...))
 }
 
 int main(){
