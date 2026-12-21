@@ -30,8 +30,7 @@ double Ht(double x, double t) {
 }
 
 
-FTVector EqChaleur1DFFT(vector<double>& x, Polynome& polyT0, double t, double L) {
-    int M = 20; // Degré du polynome trigonométrique
+FTVector EqChaleur1DFFT(vector<double>& x, Polynome& polyT0, double t, double h, int M) {
     size_t N = x.size();
     
     FTVector H(N);
@@ -67,13 +66,13 @@ FTVector EqChaleur1DFFT(vector<double>& x, Polynome& polyT0, double t, double L)
     
             // 1. Fréquences positives et nulle : k de 0 à M
             for (int k = 0; k <= M; k++) {
-                Complexe c(0, k * i * L/N);
+                Complexe c(0, k * i * h);
                 Tt[i] += IN * ployTt[k] * c.expC();
             }
 
             // 2. Fréquences négatives : k de -M à -1
             for (int k = -M; k < 0; k++) {
-                Complexe c(0, k * i * L/N);
+                Complexe c(0, k * i * h);
                 Tt[i] += IN * ployTt[N + k] * c.expC();
             }
         }
@@ -125,20 +124,21 @@ int main(){
     }
     for (int j=0; j < N/2; j++) {
         x[N/2 + j] = j * L / N;
-        T0[N/2 + j] = Complexe(u0(x[j], Tmax, kappa, sigma));
+        T0[N/2 + j] = Complexe(u0(x[N/2 + j], Tmax, kappa, sigma));
 
     }
 
     // Polynome trigonométrique de T0
-    FTVector polyT0(N);
+    int M = 20; // Degré du polynome trigonométrique
+    FTVector cT0(N);
     cT0.init(Complexe(0.0));
     for (int k = -M; k < 0; k++) {
-        cT0[N + k] = u0[N + k];
+        cT0[N + k] = T0[N + k];
     }
     for (int k = 0; k <= M; k++) {
-        cT0[k] = u0[k];
+        cT0[k] = T0[k];
     }
-    Polynome polyT0(cu0);
+    Polynome polyT0(cT0);
 
     // Calcul de la transformé de fourier de T0
     FTVector T0_tilde(T0);
@@ -182,7 +182,7 @@ int main(){
         Tt_naturelle = SolEC_naturelle(x,T0_tilde, t);
 
         // Résolution par produit de polynôme
-        Tt = EqChaleur1DFFT(x, polyT0, t, L);
+        Tt = EqChaleur1DFFT(x, polyT0, t, h, M);
 
         Tmat_naturelle[n] = Tt_naturelle;
         Tmat[n] = Tt;
