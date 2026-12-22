@@ -123,6 +123,13 @@ int main(){
     Tmat_ex[0] = T0;
 
 
+    ofstream fichier("results.txt");
+        if(!fichier.is_open()) {
+            cout << "Erreur : ouverture de fichier" << endl;
+            return 0;
+        }
+
+
     // Résolution de l'EC au cours du temps par les deux méthodes
     for (int n=1; n<nbtemps; n++) {
 
@@ -167,8 +174,16 @@ int main(){
         Tmat[n] = Tt;
         Tmat_ex[n] = Tt_ex;
 
+        fichier << temps[n] << endl;
+        for (int k=0; k<N; k++) {
+            fichier << x[k] << " " << Tt_naturelle[k].real() << " " << Tt[k].real() << " "  << Tt_ex[k].real() << endl;
+        }
+        fichier << "============================================================" << endl;
+    }
+    fichier.close();
 
-}
+
+
 
     return 0;
 }
