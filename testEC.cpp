@@ -10,7 +10,7 @@ using namespace std;
 const double pi = 2*asin(1.0);
 
 // Condition initiale
-double u0(double x, double Tmax, double kappa, double sigma){
+double u0(double x, double Tmax, double sigma){
     //Complexe c = Complexe(-1.0)*x*x/(2*sigma*sigma);
     //Complexe res = c.expC()*Tmax;
 
@@ -25,64 +25,38 @@ double uex(double x, double t, double Tmax, double kappa, double sigma){
 }
 
 // Noyau de la chaleur
-double Ht(double x, double t) {
-    return exp(-x * x / (4.0 * t)) / sqrt(4.0 * pi * t);
+double Ht(double x, double t, double kappa) {
+    return exp(-x * x / (4.0 * kappa * t)) / sqrt(4.0 * pi * kappa * t);
 }
 
 
-FTVector EqChaleur1DFFT(vector<double>& x, Polynome& polyT0, double t, double h, int M) {
-    size_t N = x.size();
+FTVector EqChaleur1DFFT(vector<double>& x, FTVector& T0, double t, double h, double kappa) {
+    int N = x.size();
     
-    FTVector H(N);
+    FTVector H(2*N-1);
     
-    // Calcul de Ht sur l'intervalle x
-    for (int j=0; j < N/2; j++) {
-        H[j] = Complexe(Ht(x[j], t));
+    // Calcul de H(x-y) pour tous x,y sur [0;L-h]
+    for (int i=0; i < 2*N-1; i++) {
+        double xmy = (i - (N-1))*h; // x-y à valeur dans [-L+h; L-h]
+        H[i] = Complexe(Ht(xmy, t, kappa));
     }
-    for (int j=0; j < N/2; j++) {
-        H[N/2 + j] = Complexe(Ht(x[N/2+j], t));
-    }
-    H = H.FFT();
 
-    // Polynome trigonométrique de Ht
-    FTVector cM(N), cu0(N), ut(N);
-    cM.init(Complexe(0.0));
-    for (int k = -M; k < 0; k++) {
-        cM[N + k] = H[N + k];
-    }
-    for (int k = 0; k <= M; k++) {
-        cM[k] = H[k];
-    }
-    Polynome polyH(cM);
-    Polynome ployTt = polyH*polyT0; // Polynôme de H x T0
+    // Coef d'un produit de polynôme = Coef d'une suite issue d'un produit de cauchy = Convolution discrète
+    // On utilise donc * de la classe polynôme sur les suites T0 et H
+    Polynome polyH(H), polyT0(T0);
+    Polynome polyTt = polyH*polyT0;  // Tt = F^-1(F(H)F(u0))
 
-
-
-    // Calcul de T au temps t à partir de son polynôme trigonométrique
-    FTVector Tt(N); 
-    Complexe IN(1.0 / double(N), 0);
-    
-    for (int i = -N/2; i < N/2; i++) {
-    
-            // 1. Fréquences positives et nulle : k de 0 à M
-            for (int k = 0; k <= M; k++) {
-                Complexe c(0, k * i * h);
-                Tt[i] += IN * ployTt[k] * c.expC();
-            }
-
-            // 2. Fréquences négatives : k de -M à -1
-            for (int k = -M; k < 0; k++) {
-                Complexe c(0, k * i * h);
-                Tt[i] += IN * ployTt[N + k] * c.expC();
-            }
-        }
-
-    // ut = F^-1 (F(H)F(u0))
-    Tt = Tt.IFFT();
+    // On a polyTt de taille : 2*N-1 + N-1 = 3*N - 2
+    // On regarde T(x) pour x sur [0,L-h] alors que polyTt est défini pour x sur [-L+h; 2*L-h]
+    FTVector Tt(N);
+    for(int i=0; i<N; i++){
+        Tt[i] = polyTt[i + N-1]*h; // *h pour méthode des rectangles dans l'intégration de la convolution
+    } 
 
     return Tt;
 
 }
+
 
 
 
@@ -116,30 +90,14 @@ int main(){
     FTVector T0(N);
     vector<double> x(N);
     double h = L/N; // Pas d'espace
+    double mu = L/2; // Centre de la gaussienne
 
     // Calcul de x et T0
-    for (int j=0; j < N/2; j++) {
-        x[j] = (j - N/2) * h;
-        T0[j] = Complexe(u0(x[j], Tmax, kappa, sigma));
+    for (int j=0; j < N; j++) {
+        x[j] = j * h;
+        T0[j] = Complexe(u0(x[j] - mu, Tmax, sigma));
 
     }
-    for (int j=0; j < N/2; j++) {
-        x[N/2 + j] = j * L / N;
-        T0[N/2 + j] = Complexe(u0(x[N/2 + j], Tmax, kappa, sigma));
-
-    }
-
-    // Polynome trigonométrique de T0
-    int M = 20; // Degré du polynome trigonométrique
-    FTVector cT0(N);
-    cT0.init(Complexe(0.0));
-    for (int k = -M; k < 0; k++) {
-        cT0[N + k] = T0[N + k];
-    }
-    for (int k = 0; k <= M; k++) {
-        cT0[k] = T0[k];
-    }
-    Polynome polyT0(cT0);
 
     // Calcul de la transformé de fourier de T0
     FTVector T0_tilde(T0);
@@ -163,7 +121,7 @@ int main(){
         }
 
     // Résolution de l'EC au cours du temps par les deux méthodes
-    for (int n=0; n<nbtemps; n++) {
+    for (int n=1; n<nbtemps; n++) {
 
         temps[n] = n*an;
         double t=temps[n];
@@ -188,14 +146,21 @@ int main(){
         Tt_naturelle = SolEC_naturelle(x,T0_tilde,L,kappa, t);
 
         // Résolution par produit de polynôme
-        Tt = EqChaleur1DFFT(x, polyT0, t, h, M);
+        Tt = EqChaleur1DFFT(x, T0, t, h, kappa);
 
-        Complexe err;
+        Complexe err_naturelle(0,0);
+        Complexe rel_naturelle(0,0);
+        Complexe err(0,0);
+        Complexe rel(0,0);
         for(int i=0; i<N; i++){
-            err += (Tt_naturelle[i] - Tt_ex[i]) * (Tt_naturelle[i] - Tt_ex[i]).conjugate();
+            err_naturelle += (Tt_naturelle[i] - Tt_ex[i]) * (Tt_naturelle[i] - Tt_ex[i]).conjugate();
+            err += (Tt[i] - Tt_ex[i]) * (Tt[i] - Tt_ex[i]).conjugate();
+            rel += Tt_ex[i] * Tt_ex[i].conjugate();
         }
 
-        double erreur_rel = sqrt(err.real() / err.real());
+        double erreur_rel_naturelle = sqrt(err_naturelle.real() / rel.real());
+        cout << "err_rel_naturelle = " << erreur_rel_naturelle << endl;
+        double erreur_rel = sqrt(err.real() / rel.real());
         cout << "err_rel = " << erreur_rel << endl;
 
         Tmat_naturelle[n] = Tt_naturelle;
