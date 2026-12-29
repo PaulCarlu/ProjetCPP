@@ -24,11 +24,13 @@ int main() {
 
     U.affiche("U");
     FTVector V=U.DFT();
-    V.affiche("V = DFT(U)");
-    FTVector W = V.IDFT();
-    W.affiche("W = IFT(DFT(U))");
+    V.affiche("DFT(U)");
+    V = V.IDFT();
+    V.affiche("IDFT(DFT(U))");
     FTVector FU = U.FFT();
-    FU.affiche("FU = FFT(U)");
+    FU.affiche("FFT(U)");
+    FU = FU.IFFT();
+    FU.affiche("IFFT(FFT(U))");
 
     /* TEST 3 : fonction trigonométrique */
     const double pi = 2 * asin(1.0);
