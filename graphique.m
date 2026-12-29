@@ -15,8 +15,8 @@ while true
     if l(1) == '='                   % fin d'un bloc : on range les colonnes
         X{end+1}   = cur(:,1);
         Nat{end+1} = cur(:,2);       % sol_naturelle
-        H{end+1} = cur(:,3);       % sol Noyau de chaleur H
-        Ex{end+1}  = cur(:,4);       % sol_ex  (colonne 3 ignorée)
+        H{end+1} = cur(:,3);         % sol Noyau de chaleur H
+        Ex{end+1}  = cur(:,4);       % sol_ex
         cur = [];
         continue;
     end
@@ -59,7 +59,7 @@ xlabel('x [m]');  ylabel('T [°C]');
 title('Diffusion de la chaleur : exacte (trait) vs Noyau de chaleur');
 legend(h, labels, 'Location', 'northeastoutside');
 
-% ---------- Figure 3 : erreur FFT / exacte ----------
+% ---------- Figure 3 : erreur FFT naturelle / exacte ----------
 figure; hold on; grid on;
 for n = 1:nt
     semilogy(X{n}, abs(Nat{n} - Ex{n}) + eps, 'Color', couleurs(n,:));
@@ -67,4 +67,14 @@ end
 set(gca, 'YScale', 'log');
 xlabel('x [m]');  ylabel('|T_{FFT} - T_{exacte}| [°C]');
 title('Erreur de la méthode naturelle');
+legend(labels, 'Location', 'northeastoutside');
+
+% ---------- Figure 4 : erreur FFT noyau de chaleur / exacte ----------
+figure; hold on; grid on;
+for n = 1:nt
+    semilogy(X{n}, abs(H{n} - Ex{n}) + eps, 'Color', couleurs(n,:));
+end
+set(gca, 'YScale', 'log');
+xlabel('x [m]');  ylabel('|T_{FFT} - T_{exacte}| [°C]');
+title('Erreur de la méthode convolution');
 legend(labels, 'Location', 'northeastoutside');
